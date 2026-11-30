@@ -216,21 +216,31 @@
     "certifications": {
       "title": "Certifications",
       "verifyLabel": "Vérifier sur Microsoft Learn",
+      "inProgressLabel": "En cours",
       "items": [
         {
           "code": "AI-103",
           "name": "Microsoft Certified: Azure AI Apps and Agents Developer Associate",
-          "url": "https://learn.microsoft.com/en-us/users/prasannaraja/credentials/6883883da83ad8d0"
+          "url": "https://learn.microsoft.com/en-us/users/prasannaraja/credentials/6883883da83ad8d0",
+          "status": "earned"
         },
         {
           "code": "AI-901",
           "name": "Microsoft Certified: Azure AI Fundamentals",
-          "url": "https://learn.microsoft.com/en-gb/users/prasannaraja/credentials/58d28fb05ab0cbe"
+          "url": "https://learn.microsoft.com/en-gb/users/prasannaraja/credentials/58d28fb05ab0cbe",
+          "status": "earned"
         },
         {
           "code": "AZ-900",
           "name": "Microsoft Certified: Azure Fundamentals",
-          "url": "https://learn.microsoft.com/en-gb/users/prasannaraja/credentials/84e080f56cea2489"
+          "url": "https://learn.microsoft.com/en-gb/users/prasannaraja/credentials/84e080f56cea2489",
+          "status": "earned"
+        },
+        {
+          "code": "AI-500",
+          "name": "Microsoft Certified: Multi-Agent AI Solutions Expert",
+          "url": "https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-500/",
+          "status": "inProgress"
         }
       ]
     },

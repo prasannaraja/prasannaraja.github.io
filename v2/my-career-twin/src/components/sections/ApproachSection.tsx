@@ -53,6 +53,13 @@ export const ApproachSection: React.FC = () => {
             <ul className="certs">
               {certifications.items.map((cert) => (
                 <li key={cert.code}>
+                  {cert.status === 'inProgress' ? (
+                    <span className="cert cert--pending">
+                      <span className="cert-code">{cert.code}</span>
+                      <span className="cert-name">{cert.name}</span>
+                      <span className="cert-status">{certifications.inProgressLabel}</span>
+                    </span>
+                  ) : (
                   <a
                     className="cert"
                     href={cert.url}
@@ -66,6 +73,7 @@ export const ApproachSection: React.FC = () => {
                       ↗
                     </span>
                   </a>
+                  )}
                 </li>
               ))}
             </ul>

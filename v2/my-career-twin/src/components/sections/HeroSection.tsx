@@ -13,7 +13,7 @@ export const HeroSection: React.FC = () => {
             <div className="hero-certs" aria-label={t.hero.certifiedLabel}>
                 <span className="hero-certs-label">{t.hero.certifiedLabel}</span>
                 <ul>
-                    {t.approach.certifications.items.map((cert) => (
+                    {t.approach.certifications.items.filter((cert) => cert.status === 'earned').map((cert) => (
                         <li key={cert.code}>
                             <a
                                 className="hero-cert"

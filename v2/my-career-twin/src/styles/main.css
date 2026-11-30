@@ -728,6 +728,19 @@ h2 {
     color: var(--muted);
     font-size: 12px;
 }
+.cert--pending .cert-code {
+    color: var(--muted);
+    border-style: dashed;
+    border-color: color-mix(in srgb, var(--muted) 50%, transparent);
+}
+.cert-status {
+    flex-shrink: 0;
+    font-size: 11px;
+    color: var(--muted);
+    border: 1px dashed color-mix(in srgb, var(--muted) 50%, transparent);
+    border-radius: 999px;
+    padding: 1px 8px;
+}
 
 /* ---------- contact ---------- */
 .contact p {
