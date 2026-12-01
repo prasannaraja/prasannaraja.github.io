@@ -110,7 +110,7 @@ Pre-Computed Indexed Vector Stores (career_vectors_{locale}.json)
 ### 2. Dual-Context Web Ingestion (Crawl4AI Microservice)
 When a user pastes a live URL (such as a Job Description, GitHub repo, or architecture article):
 1. The backend automatically extracts the target hyperlink via regex boundary matching.
-2. The URL is routed to the Python-based **Crawl4AI microservice** ([`repos/private/api/v1/ai-agents/web-search`](../../private/api/v1/ai-agents/web-search)).
+2. The URL is routed to the Python-based **Crawl4AI microservice** (`ai-agents/web-search` in the private backend repository).
 3. A headless **Playwright Chromium** instance loads the page, executes required client-side JS, extracts the main readable content, and filters it into token-efficient `fit_markdown`.
 4. The RAG engine feeds both contexts into the LLM prompt:
    - **Context A:** The external live document requirements.
@@ -140,7 +140,7 @@ Every interaction is asynchronously analyzed and stored via **SQLx (SQLite)** in
 ---
 
 ### 5. Model Context Protocol (MCP) Server Integration
-The platform exposes a standard **MCP Server** over `stdio JSON-RPC` from [`repos/private/api/v1/src/core/mcp.rs`](../../private/api/v1/src/core/mcp.rs), allowing autonomous coding agents to invoke:
+The platform exposes a standard **MCP Server** over `stdio JSON-RPC` from the Rust backend (`src/core/mcp.rs`), allowing autonomous coding agents to invoke:
 - `get_career_profile`: Structured biographical & technical entity query.
 - `search_career_vectors`: Live semantic similarity search over career chunks.
 - `get_skills_matrix`: Categorized competency lookup (.NET, Cloud, React, AI, DBs).
@@ -164,76 +164,50 @@ The platform exposes a standard **MCP Server** over `stdio JSON-RPC` from [`repo
 
 ## 📁 Repository Layout
 
+This repository holds the public website only. The backend lives in a separate private repository.
+
 ```
-career-workspace/
-├── software-engineer/
-│   ├── docker-compose.yml               # Multi-container orchestration (Core API + Crawler)
-│   │
-│   ├── core/                            
-│   │   ├── services/                    # Express.js API & RAG Engine
-│   │   │   ├── ragService.js            # Vector retrieval, dual-context assembly & LLM chain
-│   │   │   ├── guardrails/              # SSRF & input security sanitizers
-│   │   │   ├── telemetry/               # Prisma analytics & query logging
-│   │   │   └── Dockerfile               # Node 20 Alpine container
-│   │   │
-│   │   ├── database/source-of-truth/    # Ground-Truth Knowledge Base & Embeddings
-│   │   │   ├── about-me/                # Master knowledge bases (EN, DE, FR)
-│   │   │   ├── src/chunker.js           # 23-chunk semantic segmenter
-│   │   │   ├── src/embeddings.js        # Gemini text-embedding-004 generator
-│   │   │   └── data/                    # Pre-computed vector JSON stores
-│   │   │
-│   │   ├── tools/                       # Model Context Protocol (MCP) Server
-│   │   │   ├── index.js                 # Stdio MCP Server interface
-│   │   │   └── test-mcp.js              # Automated integration tests
-│   │   │
-│   │   └── ai-agents/web-search/        # Autonomous URL Crawler Microservice
-│   │       ├── app.py                   # FastAPI SSRF-guarded endpoint
-│   │       ├── crawler.py               # Crawl4AI markdown extractor
-│   │       └── Dockerfile               # Python 3.11 + Playwright runtime
-│   │
-│   └── frontend/prasannaraja.github.io/ # React Web Portfolio (Deployed to GitHub Pages)
-│       └── v2/ui/           # Active Modern React 19 + TS UI
-│
-├── occupational-therapist/              # Healthcare Domain (Separate Persona)
-└── openspec/                            # Spec-Driven Change Management
+prasannaraja.github.io/                  # repo root
+├── .github/workflows/deploy.yml         # Builds github.io/v2/ui and publishes to GitHub Pages
+└── github.io/
+    ├── v2/ui/                           # Active site: React 19 + TypeScript + Vite + Tailwind + Redux Toolkit
+    │   ├── src/components/sections/     # Portfolio sections (hero, experience, projects, stack, contact)
+    │   ├── src/components/twin/         # Digital Twin chat and analytics observatory
+    │   ├── src/config/api.ts            # Backend endpoint configuration
+    │   └── src/data/locales/            # EN, DE, FR translations
+    ├── v1/                              # Archived first-generation site (README only)
+    └── v0/                              # Archived static portfolio
 ```
+
+**Backend (private):** a Rust Axum 0.8 service with SQLx SQLite, in-memory 768-dim vector search over the multilingual knowledge base, a stdio MCP server, and Python microservices for Crawl4AI web extraction and LaTeX resume generation. It is served at `https://my-digital-twin.duckdns.org`.
 
 ---
 
-## 🚀 Local Full-Stack Setup
+## 🚀 Local Development
 
 ### 1. Prerequisites
-- **Rust**: stable toolchain with edition 2024 support
-- **Python**: `v3.11+` (for crawler microservice)
-- **API Key**: Google Gemini API key (`GEMINI_API_KEY`)
+- **Node.js**: `v20+`
 
-### 2. Automated All-In-One Runner
+### 2. Run the site
 ```bash
-git clone https://github.com/prasannaraja/career-workspace.git
-cd career-workspace
-
-# Starts Backend API + MCP Server Tests + React Dev Server
-./run-digital-twin.sh
+git clone https://github.com/prasannaraja/prasannaraja.github.io.git
+cd prasannaraja.github.io/github.io/v2/ui
+npm install
+npm run dev
 ```
 
-### 3. Manual Component Execution
+On `localhost`, the app sends `/api` requests through the Vite dev proxy. Point it at a running backend with `VITE_PROXY_TARGET`:
+
 ```bash
-# Frontend Development
-cd software-engineer/frontend/prasannaraja.github.io/v2/ui
-npm install && npm run dev
-
-# Core Backend API
-cd repos/private/api/v1
-cargo run -- serve
-
-# Run MCP Tooling Tests
-cd repos/private/api/v1
-cargo run -- mcp
-
-# Rebuild Vector Embeddings
-cd repos/private/api/v1/rag
-npm run ingest:all
+VITE_PROXY_TARGET=http://localhost:3000 npm run dev
 ```
+
+### 3. Production build
+```bash
+npm run build      # type-check + build into dist/
+```
+
+Every push to `master` builds `github.io/v2/ui` and deploys it to GitHub Pages.
 
 ---
 
