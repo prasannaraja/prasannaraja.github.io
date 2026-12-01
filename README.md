@@ -192,7 +192,7 @@ career-workspace/
 │   │       └── Dockerfile               # Python 3.11 + Playwright runtime
 │   │
 │   └── frontend/prasannaraja.github.io/ # React Web Portfolio (Deployed to GitHub Pages)
-│       └── v2/my-career-twin/           # Active Modern React 19 + TS UI
+│       └── v2/ui/           # Active Modern React 19 + TS UI
 │
 ├── occupational-therapist/              # Healthcare Domain (Separate Persona)
 └── openspec/                            # Spec-Driven Change Management
@@ -219,7 +219,7 @@ cd career-workspace
 ### 3. Manual Component Execution
 ```bash
 # Frontend Development
-cd software-engineer/frontend/prasannaraja.github.io/v2/my-career-twin
+cd software-engineer/frontend/prasannaraja.github.io/v2/ui
 npm install && npm run dev
 
 # Core Backend API

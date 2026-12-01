@@ -1,11 +1,11 @@
 # Public Frontend v2
 
-The active public portfolio and Digital Twin application is in [`my-career-twin/`](./my-career-twin/).
+The active public portfolio and Digital Twin application is in [`ui/`](./ui/).
 
-It uses React 19, TypeScript, Vite, Tailwind CSS, Redux Toolkit, and the Rust Axum API at `repos/private/api/v1/`.
+It uses React 19, TypeScript, Vite, Tailwind CSS, Redux Toolkit, and the Rust Axum Digital Twin API served at `https://my-digital-twin.duckdns.org`.
 
 ```bash
-cd my-career-twin
+cd ui
 npm install
 npm run dev
 npm run build

@@ -11,9 +11,9 @@
 
 ## Active Version
 
-The active, modern digital twin portfolio is maintained under **[`v2/my-career-twin/`](../v2/my-career-twin/)**:
+The active, modern digital twin portfolio is maintained under **[`v2/ui/`](../v2/ui/)**:
 - **Active UI:** React + TypeScript + Redux Toolkit + Vite + Tailwind CSS + Prompt Kit
-- **Deployment:** GitHub Pages CI/CD builds directly from `v2/my-career-twin/`
+- **Deployment:** GitHub Pages CI/CD builds directly from `v2/ui/`
 - **Live URL:** [prasannaraja.github.io](https://prasannaraja.github.io)
 
 ---
@@ -22,5 +22,5 @@ The active, modern digital twin portfolio is maintained under **[`v2/my-career-t
 
 - `v0/web/`: Static portfolio archive
 - `v1/my-career-twin/`: First generation React Digital Twin (Frozen)
-- `v2/my-career-twin/`: Current production Digital Twin application
+- `v2/ui/`: Current production Digital Twin application
 
