@@ -1,28 +1,5 @@
+# OS metadata
 .DS_Store
-.angular
-.vscode
-node_modules
-dist
-/assets
-.agents/skills/*
+Thumbs.db
 
-openspec/config.yaml
-.github/agents/*
-.github/prompts/*
-.github/skills/*   
-.github/workflows/copilot-setup-steps.yml
-.playwright-mcp/*
-
-# private files
-prasanna-portfolio-experience.json
-
-# Environment variables
-.env
-.env.*
-!.env.example
-*.env
-
-# Career workspace files
-v1/my-career-docs/*
-
-graphify-out/
+# Site-specific ignores live in github.io/.gitignore
