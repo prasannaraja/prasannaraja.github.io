@@ -72,8 +72,8 @@ export const ContactSection: React.FC = () => {
                 </a>
                 <a
                     className="btn"
-                    href="/prasanna–senior-software-engineer.pdf"
-                    download="prasanna–senior-software-engineer.pdf"
+                    href="/prasanna-prabhakaran-resume.pdf"
+                    download="prasanna-prabhakaran-resume.pdf"
                 >
                     <svg
                         viewBox="0 0 24 24"
