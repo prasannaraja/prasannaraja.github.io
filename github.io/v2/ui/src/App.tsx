@@ -87,7 +87,10 @@ export const App: React.FC = () => {
     }, [locale]);
 
 
-    const isAnalyticsPage = window.location.search.includes('view=analytics');
+    // Not in the pre-render (no window there): the analytics view is only ever opened in a browser.
+    const isAnalyticsPage =
+        typeof window !== 'undefined' &&
+        window.location.search.includes('view=analytics');
     
     if (isAnalyticsPage) {
         return <AnalyticsPage />;
