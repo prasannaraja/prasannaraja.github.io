@@ -16,6 +16,9 @@
         />
         <meta name="author" content="Prasanna Raja" />
         <link rel="canonical" href="https://prasannaraja.github.io/" />
+        <!-- For AI tools and recruiters' agents: the resume as data, and the page as text -->
+        <link rel="alternate" type="application/json" href="/resume.json" title="Resume (JSON Resume)" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="theme-color" content="#fafafa" />
 
@@ -50,37 +53,110 @@
 
         <!-- Schema.org JSON-LD -->
         <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "Person",
-                "name": "Prasanna Raja",
-                "url": "https://prasannaraja.github.io/",
-                "jobTitle": "Senior Software Engineer",
-                "description": "Senior Software Engineer specialising in enterprise architecture, cloud engineering, data platforms and AI-enabled applications.",
-                "worksFor": {
-                    "@type": "Organization",
-                    "name": "KPMG"
-                },
-                "address": {
-                    "@type": "PostalAddress",
-                    "addressLocality": "Malta"
-                },
-                "sameAs": [
-                    "https://github.com/prasannaraja",
-                    "https://linkedin.com/in/prasannaraja"
-                ],
-                "knowsAbout": [
-                    "Enterprise Architecture",
-                    ".NET",
-                    "C#",
-                    "React",
-                    "Azure",
-                    "Machine Learning",
-                    "Artificial Intelligence",
-                    "Data Platforms",
-                    "Software Architecture"
-                ]
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Prasanna Raja",
+    "alternateName": "Prasanna Prabhakaran",
+    "url": "https://prasannaraja.github.io/",
+    "image": "https://prasannaraja.github.io/profile.jpg",
+    "email": "mailto:prasannaraja@msn.com",
+    "jobTitle": "Senior Software Engineer",
+    "description": "Senior Software Engineer with 15+ years in enterprise architecture, .NET and cloud engineering, data platforms and AI engineering: agentic AI, multi-agent systems, RAG, LLM observability and AI cost and usage governance.",
+    "worksFor": {
+        "@type": "Organization",
+        "name": "KPMG"
+    },
+    "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Malta",
+        "addressCountry": "MT"
+    },
+    "alumniOf": [
+        {
+            "@type": "CollegeOrUniversity",
+            "name": "Anna University, Chennai"
+        }
+    ],
+    "hasCredential": [
+        {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Microsoft Certified: Azure AI Apps and Agents Developer Associate (AI-103)",
+            "recognizedBy": {
+                "@type": "Organization",
+                "name": "Microsoft"
             }
+        },
+        {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Microsoft Certified: Azure AI Fundamentals (AI-901)",
+            "recognizedBy": {
+                "@type": "Organization",
+                "name": "Microsoft"
+            }
+        },
+        {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "certification",
+            "name": "Microsoft Certified: Azure Fundamentals (AZ-900)",
+            "recognizedBy": {
+                "@type": "Organization",
+                "name": "Microsoft"
+            }
+        }
+    ],
+    "knowsLanguage": [
+        "English",
+        "Tamil",
+        "French"
+    ],
+    "knowsAbout": [
+        "Enterprise Architecture",
+        "Software Architecture",
+        "Microservices",
+        "Event-Driven Architecture",
+        ".NET",
+        "C#",
+        "ASP.NET Core",
+        "Angular",
+        "React",
+        "TypeScript",
+        "Microsoft Azure",
+        "Azure AI Foundry",
+        "Agentic AI",
+        "Multi-Agent Systems",
+        "LangGraph",
+        "LangChain",
+        "Microsoft Agent Framework",
+        "Retrieval-Augmented Generation (RAG)",
+        "Model Context Protocol (MCP)",
+        "LLM Observability (Langfuse)",
+        "LLM Evaluation",
+        "AI Cost and Usage Governance",
+        "LLM Gateway (LiteLLM)",
+        "Data Platforms",
+        "Geospatial Analytics",
+        "Machine Learning",
+        "Python",
+        "Rust"
+    ],
+    "seeks": {
+        "@type": "Demand",
+        "description": "Open to Technical Architect, Senior Software Engineer, and AI-enabled Enterprise Architecture opportunities; ready to relocate to Germany (Berlin, Munich), the Netherlands (Amsterdam), Switzerland, or remote."
+    },
+    "subjectOf": {
+        "@type": "DigitalDocument",
+        "name": "Resume (JSON Resume)",
+        "url": "https://prasannaraja.github.io/resume.json",
+        "encodingFormat": "application/json"
+    },
+    "sameAs": [
+        "https://github.com/prasannaraja",
+        "https://linkedin.com/in/prasannaraja"
+    ]
+}
         </script>
         <script>
             (function () {

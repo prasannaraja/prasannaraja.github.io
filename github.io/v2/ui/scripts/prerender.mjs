@@ -5,7 +5,12 @@
  * JavaScript (AI assistants, ATS link previews, some crawlers) see no content. This writes each language's page
  * into its HTML file, so the content is in the HTML; the browser hydrates it (src/main.tsx).
  *
- * Also writes robots.txt, sitemap.xml and llms.txt (a plain-text version of the page for AI tools).
+ * Also writes, for crawlers and AI tools (search assistants, recruiters' sourcing agents):
+ * - robots.txt: every crawler welcome, the AI ones named, plus the sitemap
+ * - sitemap.xml
+ * - llms.txt (https://llmstxt.org): who I am in a few lines, what I'm open to, and links to the rest
+ * - llms-full.txt: the whole English page as plain text
+ * public/resume.json (JSON Resume) is the resume as data; it is exported from Career Advisor's master resume.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -45,7 +50,15 @@ for (const page of PAGES) {
 
 // robots.txt and sitemap.xml: where crawlers look first.
 const urls = PAGES.filter((p) => p.url && p.url !== '/en/').map((p) => p.url);
-fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// AI crawlers allow everything under "*" anyway; naming them states it plainly to each one.
+const AI_CRAWLERS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User',
+    'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Amazonbot', 'CCBot', 'Meta-ExternalAgent'];
+fs.writeFileSync(
+    path.join(dist, 'robots.txt'),
+    `User-agent: *\nAllow: /\n\n# AI assistants and search: welcome (llms.txt and resume.json are for you)\n` +
+        AI_CRAWLERS.map((bot) => `User-agent: ${bot}\nAllow: /\n`).join('\n') +
+        `\nSitemap: ${SITE}/sitemap.xml\n`
+);
 fs.writeFileSync(
     path.join(dist, 'sitemap.xml'),
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -76,7 +89,53 @@ const text = decode(
     .join('\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
-fs.writeFileSync(path.join(dist, 'llms.txt'), `# Prasanna Raja\n\n> ${SITE}/ as plain text.\n\n${text}\n`);
-console.log(`wrote robots.txt, sitemap.xml, llms.txt (${Math.round(text.length / 1024)} KB of text)`);
+fs.writeFileSync(path.join(dist, 'llms-full.txt'), `# Prasanna Raja\n\n> ${SITE}/ as plain text.\n\n${text}\n`);
+
+// llms.txt: the short version an AI tool reads first, from the resume data and the page's own Contact lines.
+const resume = JSON.parse(fs.readFileSync(path.join(dist, 'resume.json'), 'utf-8'));
+const line = (label) => (text.match(new RegExp(`^${label}(.+)$`, 'm')) || [])[1]?.trim();
+const openTo = (text.match(/^Open to [^.]+\./m) || [])[0];
+const skillLines = resume.skills
+    .filter((s) => /AI|Back|Front|Cloud|Full/.test(s.name))
+    .map((s) => `- ${s.name}: ${s.keywords.slice(0, 12).join(', ')}`);
+const roles = resume.work
+    .slice(0, 4)
+    .map((w) => `- ${w.position}, ${w.name} (${w.location}), ${w.startDate} to ${w.endDate || 'present'}`);
+const facts = [
+    `- Now: ${resume.work[0].position} at ${resume.work[0].name}, ${resume.work[0].location}`,
+    openTo && `- ${openTo}`,
+    line('Relocation Preferences') && `- Relocation: ${line('Relocation Preferences')}`,
+    line('Visa Status & Sponsorship') && `- Work authorization: ${line('Visa Status & Sponsorship')}`,
+    `- Contact: ${resume.basics.email}`,
+].filter(Boolean);
+const llms = [
+    `# ${'Prasanna Raja'} (${resume.basics.name})`,
+    '',
+    `> ${resume.basics.summary}`,
+    '',
+    ...facts,
+    '',
+    '## Resume and profile',
+    '',
+    `- [Resume as data (JSON Resume)](${SITE}/resume.json): every role, project, skill, certification and language`,
+    `- [Resume (PDF)](${SITE}/prasanna-prabhakaran-resume.pdf)`,
+    `- [The whole page as text](${SITE}/llms-full.txt)`,
+    ...resume.basics.profiles.map((p) => `- [${p.network}](${p.url})`),
+    '',
+    '## Skills',
+    '',
+    ...skillLines,
+    '',
+    '## Recent roles',
+    '',
+    ...roles,
+    '',
+    '## Optional',
+    '',
+    `- [German page](${SITE}/de/) and [French page](${SITE}/fr/)`,
+    '',
+].join('\n');
+fs.writeFileSync(path.join(dist, 'llms.txt'), llms);
+console.log(`wrote robots.txt, sitemap.xml, llms.txt, llms-full.txt (${Math.round(text.length / 1024)} KB of text)`);
 
 fs.rmSync(ssrDir, { recursive: true, force: true });
