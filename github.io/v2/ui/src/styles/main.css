@@ -844,7 +844,8 @@ footer .built {
 }
 
 /* ---------- entrance ---------- */
-.reveal {
+/* Hidden only while the fade script runs (src/lib/reveal.ts sets .reveal-ready); visible otherwise. */
+.reveal-ready .reveal:not(.in) {
     opacity: 0;
     transform: translateY(12px);
 }

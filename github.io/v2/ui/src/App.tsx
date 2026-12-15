@@ -14,6 +14,7 @@ import { useTranslation } from './hooks/useTranslation';
 import { useAppDispatch } from './store/hooks';
 import { setLocale, getPathLocale } from './store/slices/localeSlice';
 import './styles/main.css';
+import { startReveal } from './lib/reveal';
 
 export const App: React.FC = () => {
     const { t, locale } = useTranslation();
@@ -62,29 +63,8 @@ export const App: React.FC = () => {
         }
     }, [t, locale]);
 
-    useEffect(() => {
-        // Intersection observer for reveal animations
-        const io = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((e) => {
-                    if (e.isIntersecting) {
-                        e.target.classList.add('in');
-                        io.unobserve(e.target);
-                    }
-                });
-            },
-            { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
-        );
-
-        const revealElements = document.querySelectorAll('.reveal');
-        revealElements.forEach((el, i) => {
-            (el as HTMLElement).style.transitionDelay =
-                `${Math.min(i, 4) * 45}ms`;
-            io.observe(el);
-        });
-
-        return () => io.disconnect();
-    }, [locale]);
+    // Scroll-in fade; content stays visible for agents, crawlers and screenshots (src/lib/reveal.ts).
+    useEffect(() => startReveal(), [locale]);
 
 
     // Not in the pre-render (no window there): the analytics view is only ever opened in a browser.
