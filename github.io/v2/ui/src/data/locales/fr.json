@@ -272,7 +272,7 @@
         },
         {
           "label": "Statut de visa & Sponsoring",
-          "value": "Citoyen indien · Éligible/ouvert au sponsoring Carte Bleue Européenne (EU Blue Card) / visa · Titulaire d'un visa Schengen valide."
+          "value": "Citoyen indien · Autorisé à travailler à Malte · Parrainage de visa nécessaire (p. ex. Carte bleue européenne) pour les autres pays de l'UE."
         },
         {
           "label": "Disponibilité",
@@ -281,10 +281,6 @@
         {
           "label": "Mobilité géographique",
           "value": "Très motivé et prêt à déménager rapidement en Allemagne (Berlin, Munich), aux Pays-Bas (Amsterdam), en Suisse, ou en télétravail."
-        },
-        {
-          "label": "Conformité d'immigration",
-          "value": "Conformité totale avec les réglementations européennes d'immigration et historique de voyage irréprochable."
         }
       ]
     },

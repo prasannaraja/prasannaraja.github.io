@@ -272,7 +272,7 @@
         },
         {
           "label": "Visa Status & Sponsorship",
-          "value": "Indian Citizen · Open to EU Blue Card / visa sponsorship · Valid Schengen visa holder."
+          "value": "Indian citizen · Authorised to work in Malta · Needs visa sponsorship (e.g. EU Blue Card) for other EU countries."
         },
         {
           "label": "Availability",
@@ -281,10 +281,6 @@
         {
           "label": "Relocation Preferences",
           "value": "Highly motivated and ready to relocate to Germany (Berlin, Munich), Netherlands (Amsterdam), Switzerland, or Remote."
-        },
-        {
-          "label": "Travel & Compliance History",
-          "value": "Fully compliant with European immigration with an immaculate travel and visa compliance record."
         }
       ]
     },

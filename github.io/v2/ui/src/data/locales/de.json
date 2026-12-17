@@ -272,7 +272,7 @@
         },
         {
           "label": "Arbeitserlaubnis & Visum",
-          "value": "Indischer Staatsbürger · Berechtigt/offen für EU Blue Card / Visum-Sponsoring · Inhaber eines gültigen Schengen-Visums."
+          "value": "Indischer Staatsbürger · Arbeitserlaubnis für Malta · Für andere EU-Länder ist ein Visum-Sponsoring nötig (z. B. Blaue Karte EU)."
         },
         {
           "label": "Verfügbarkeit",
@@ -281,10 +281,6 @@
         {
           "label": "Umzugsbereitschaft",
           "value": "Hoch motiviert und kurzfristig umzugsbereit nach Deutschland (Berlin, München), in die Niederlande (Amsterdam), die Schweiz oder Remote."
-        },
-        {
-          "label": "Einreise-Compliance",
-          "value": "Vollständig konform mit europäischen Einreisebestimmungen und einwandfreie Visa-Historie."
         }
       ]
     },
