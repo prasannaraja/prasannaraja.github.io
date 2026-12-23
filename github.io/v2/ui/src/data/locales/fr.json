@@ -305,6 +305,9 @@
     "fallback": "Le service du jumeau numérique est actuellement indisponible ou inaccessible. N'hésitez pas à explorer l'historique de mes projets et expériences sur ce portfolio !",
     "newChat": "Nouvelle discussion",
     "close": "Fermer la discussion",
-    "suggestionsTitle": "Essayez par exemple"
+    "suggestionsTitle": "Essayez par exemple",
+    "greetReply": "Bonjour ! 👋 Je suis le jumeau numérique de Prasanna. Posez-moi vos questions sur son expérience, ses projets ou ses compétences – ou commencez par l'une de celles-ci :",
+    "thanksReply": "Avec plaisir ! Souhaitez-vous savoir autre chose ?",
+    "byeReply": "Merci de votre visite ! N'hésitez pas à le contacter via la section Contact."
   }
 }

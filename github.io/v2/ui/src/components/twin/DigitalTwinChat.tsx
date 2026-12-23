@@ -30,6 +30,7 @@ import {
     X,
 } from 'lucide-react';
 import { useChatViewport } from '../../hooks/useChatViewport';
+import { smallTalk } from '../../lib/smallTalk';
 import { cn } from '../../lib/utils';
 import dpImage from '../../assets/dp-1.png';
 
@@ -41,6 +42,8 @@ interface ChatMessage {
     model?: string;
     queryId?: string;
     category?: string;
+    /** Show the starter questions under this message (after a greeting, or when the twin asks for a question). */
+    suggest?: boolean;
     feedback?: 'like' | 'dislike' | null;
     timestamp: string;
     isFallback?: boolean;
@@ -580,6 +583,33 @@ export const DigitalTwinChat: React.FC<DigitalTwinChatProps> = ({
 
             setMessages((prev) => [...prev, userMsg]);
             setInput('');
+
+            // "hi", "thanks", "bye": answered here, warmly, with the starter questions; the twin only
+            // answers questions about the career.
+            const talk = smallTalk(q);
+            if (talk) {
+                const replies = {
+                    greeting:
+                        t?.greetReply ||
+                        "Hi! 👋 I'm Prasanna's digital twin. Ask me about his experience, projects or skills — or start with one of these:",
+                    thanks: t?.thanksReply || "You're welcome! Anything else you'd like to know?",
+                    bye: t?.byeReply || 'Thanks for stopping by! Feel free to reach out through the Contact section.',
+                };
+                setMessages((prev) => [
+                    ...prev,
+                    {
+                        id: 'talk_' + Date.now(),
+                        sender: 'twin',
+                        text: replies[talk],
+                        suggest: talk !== 'bye',
+                        timestamp: new Date().toLocaleTimeString([], {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                        }),
+                    },
+                ]);
+                return;
+            }
             setIsLoading(true);
         }
 
@@ -621,7 +651,13 @@ export const DigitalTwinChat: React.FC<DigitalTwinChatProps> = ({
                 const validationMsg: ChatMessage = {
                     id: 'err_' + Date.now(),
                     sender: 'twin',
-                    text: `⚠️ **${errCategory === 'TOO_LONG' ? 'Query Length Limit' : 'Notice'}**: ${errMsg}`,
+                    // Too long is a real limit; anything else (a greeting the twin didn't take as a question)
+                    // reads as a hint, with the starter questions under it.
+                    text:
+                        errCategory === 'TOO_LONG'
+                            ? `⚠️ **Query Length Limit**: ${errMsg}`
+                            : errMsg,
+                    suggest: errCategory !== 'TOO_LONG',
                     category: errCategory,
                     promptQuery: q,
                     timestamp: new Date().toLocaleTimeString([], {
@@ -801,7 +837,7 @@ export const DigitalTwinChat: React.FC<DigitalTwinChatProps> = ({
                                 m.sender === 'twin' ? dpImage : undefined
                             }
                             actions={
-                                m.sender === 'twin' && m.id !== 'welcome' ? (
+                                m.sender === 'twin' && m.id !== 'welcome' && !m.id.startsWith('talk_') ? (
                                     <MessageActions
                                         text={m.text}
                                         feedback={m.feedback}
@@ -906,6 +942,13 @@ export const DigitalTwinChat: React.FC<DigitalTwinChatProps> = ({
                                     <div className="twin-msg-text">
                                         {renderFormattedMarkdown(m.text || "")}
                                     </div>
+                                    {m.suggest && m.id === messages[messages.length - 1]?.id && (
+                                        <PromptSuggestions
+                                            className="twin-inline-suggestions"
+                                            suggestions={SUGGESTION_ITEMS}
+                                            onSelect={(prompt) => handleSend(prompt)}
+                                        />
+                                    )}
                                 </>
                             )}
                         </Message>

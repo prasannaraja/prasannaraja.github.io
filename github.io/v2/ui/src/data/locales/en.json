@@ -305,6 +305,9 @@
     "fallback": "The digital twin service is currently unavailable or unreachable. Please explore my full project and experience history across this portfolio!",
     "newChat": "New chat",
     "close": "Close chat",
-    "suggestionsTitle": "Try asking"
+    "suggestionsTitle": "Try asking",
+    "greetReply": "Hi! 👋 I'm Prasanna's digital twin. Ask me about his experience, projects or skills — or start with one of these:",
+    "thanksReply": "You're welcome! Anything else you'd like to know?",
+    "byeReply": "Thanks for stopping by! Feel free to reach out through the Contact section."
   }
 }

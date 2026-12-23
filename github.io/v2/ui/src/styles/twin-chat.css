@@ -387,3 +387,21 @@ html[data-theme='dark'] .prompt-kit-submit-btn {
         animation: none;
     }
 }
+
+/* Starter questions under a reply (after "hi", or when the twin asks for a real question). */
+.twin-inline-suggestions.prompt-kit-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+}
+.twin-inline-suggestions .prompt-kit-suggestion-chip {
+    padding: 7px 12px;
+    border-radius: 9999px;
+    font-size: 13px;
+}
+@media (max-width: 640px) {
+    .twin-inline-suggestions .prompt-kit-suggestion-chip {
+        max-width: 100%;
+    }
+}

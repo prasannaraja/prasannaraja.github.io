@@ -305,6 +305,9 @@
     "fallback": "Der Digital-Twin-Dienst ist derzeit nicht verfügbar oder nicht erreichbar. Erkunden Sie gerne meine vollständige Projekt- und Erfahrungshistorie in diesem Portfolio!",
     "newChat": "Neuer Chat",
     "close": "Chat schließen",
-    "suggestionsTitle": "Fragen Sie zum Beispiel"
+    "suggestionsTitle": "Fragen Sie zum Beispiel",
+    "greetReply": "Hallo! 👋 Ich bin Prasannas digitaler Zwilling. Fragen Sie mich nach seiner Erfahrung, seinen Projekten oder Fähigkeiten – oder beginnen Sie mit einer dieser Fragen:",
+    "thanksReply": "Gern geschehen! Möchten Sie noch etwas wissen?",
+    "byeReply": "Danke für Ihren Besuch! Über den Kontaktbereich erreichen Sie Prasanna jederzeit."
   }
 }
