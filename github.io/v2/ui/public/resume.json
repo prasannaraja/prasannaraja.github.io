@@ -36,7 +36,7 @@
         "Improved engineering quality and release confidence by leading code reviews, facilitating pull requests, creating test cases, and defining reusable architecture patterns across frontend, backend, and data-integrated product teams.",
         "Built .NET Web API data-access layers with Dapper as a lightweight alternative to Entity Framework, and applied established design patterns to keep services maintainable and testable.",
         "Strengthened product and compliance alignment by translating stakeholder requirements into scalable architecture decisions across UI, API, data, and governance boundaries.",
-        "Guided UI/UX implementation for Angular applications, improving frontend-backend alignment through component contracts, API integration patterns, and usability-focused engineering reviews.",
+        "Designed API contracts and reusable Angular component patterns, keeping frontend and backend aligned across KPMG Dash and Katalyst.",
         "Delivered KPMG Katalyst platform components.",
         "Led the design and development of KART (Analytical Reporting Tool), a microservices auditing platform built with .NET Core and Angular (2024).",
         "For UK client B Squared, designed, developed, and maintained Connecting Steps and Evisense, SEN/D assessment and progress-tracking platforms, using Angular, .NET Web API, and MS SQL Server.",
@@ -129,8 +129,7 @@
       "location": "Chennai, India",
       "startDate": "2003-02",
       "highlights": [
-        "Supported WLL communication technology development through production troubleshooting, server maintenance, and Unix-based operational support.",
-        "Automated recurring support tasks with bash scripting, improving consistency across maintenance and diagnostic workflows."
+        "Performed hardware testing and quality assurance on WLL (Wireless Local Loop) communication equipment in the R&D team."
       ],
       "endDate": "2005-06"
     },
@@ -140,16 +139,15 @@
       "location": "Guindy, Chennai",
       "startDate": "2001-12",
       "highlights": [
-        "Performed functional and performance testing for C‑DOT switch validation protocols, executing rigorous test cycles in Unix environments.",
-        "Executed system validation and quality assurance for C‑DOT switching modules, ensuring compliance with protocol specifications."
+        "Performed hardware testing and quality assurance on C‑DOT telecom switching equipment."
       ],
       "endDate": "2003-02"
     }
   ],
   "projects": [
     {
-      "name": "Career Advisor",
-      "description": "agentic AI assistant for job seekers",
+      "name": "Governed Multi-Agent Assistant",
+      "description": "A multi-agent system I built to research companies and manage my email and calendar, with governed AI calls. It also includes an advisor that helps me with job applications.",
       "highlights": [
         "Built a LangGraph orchestrator that delegates to three agents: a job collector that triages LinkedIn job alerts, a research agent that finds and verifies each job on the employer's own careers site, and a documents agent that drafts tailored resumes and cover letters, with a critic that checks every claim against the master resume.",
         "Gave the agents a tool registry of 55 tools (native and MCP), a code sandbox (Python, SQL, bash) and document analysis (PDF, Excel, CSV); jobs flow through Redis Streams queues.",
@@ -416,6 +414,6 @@
   "meta": {
     "canonical": "https://prasannaraja.github.io/resume.json",
     "version": "v1.0.0",
-    "lastModified": "2026-12-12"
+    "lastModified": "2026-12-23"
   }
 }
