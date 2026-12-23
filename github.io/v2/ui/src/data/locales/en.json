@@ -255,6 +255,7 @@
       { "title": "Data & Analytics", "tags": ["SQL Server", "Cube.js", "Pandas", "Qlik Sense", "Geospatial Data", "Data Analytics", "Dashboards"] },
       { "title": "Cloud & Infrastructure", "tags": ["Azure Cloud", "Private Cloud", "Redis", "CI/CD", "Azure DevOps"] },
       { "title": "AI & Machine Learning", "tags": ["Python", "FastAPI", "Machine Learning", "XGBoost", "Azure AI Foundry", "LLM Integration", "Local Models (Ollama / LM Studio)", "OpenAI-compatible APIs", "Model Context Protocol (MCP)", "WebMCP", "RAG", "Function/Tool Calling", "Agentic Workflows"] },
+      { "title": "Generative AI", "tags": ["Multi-Agent Orchestration (LangGraph)", "LLM Evaluation & Tracing (Langfuse)", "AI Security (PII masking, prompt-injection guards)", "LLM Gateway & Cost Governance (LiteLLM)", "Grounded Answers with Citations"] },
       { "title": "Engineering Practices", "tags": ["GitHub Copilot", "GitHub Workflows", "OpenSpec", "Specification-Driven Development", "Playwright", "UI/UX", "AI-Assisted Development"] }
     ]
   },

@@ -5,7 +5,7 @@
     "label": "Senior Software Engineer · Technical Architecture · AI Engineering",
     "email": "prasannaraja@msn.com",
     "url": "https://prasannaraja.github.io/",
-    "summary": "Senior Software Engineer and full-stack .NET specialist with 15+ years of international experience building scalable enterprise applications, analytics platforms, and modern web architectures. Strong track record leading products from concept to production across Angular/React, .NET Core, Azure, microservices, and data/BI ecosystems. Current focus spans technical architecture, AI engineering, and systems that bridge frontend, backend, and data layers.",
+    "summary": "Senior Software Engineer and full-stack .NET specialist with 15+ years of international experience building scalable enterprise applications, analytics platforms, and modern web architectures. Strong track record leading products from concept to production across Angular/React, .NET Core, Azure, microservices, and data/BI ecosystems. Current focus spans technical architecture, AI engineering, and systems that bridge frontend, backend, and data layers. Builds generative AI systems end to end (RAG, multi-agent orchestration, evaluation and monitoring, and AI security) as running systems: a RAG assistant live on my portfolio and a governed multi-agent assistant in daily use.",
     "location": {
       "city": "Marsa",
       "countryCode": "MT"
@@ -159,10 +159,11 @@
     },
     {
       "name": "Digital Twin",
-      "description": "AI career assistant on my portfolio",
+      "description": "RAG assistant live on my portfolio",
       "highlights": [
         "Built a multilingual RAG chatbot (English, German, French) that answers recruiters' questions from my career history, with citations and guardrails against made-up answers.",
-        "Designed and built its API in Rust (Axum) with Gemini and NVIDIA model routing and fallback, SQLite and an MCP server so AI agents can query it; React front end; containerised with Docker on a home server."
+        "Designed and built its API in Rust (Axum) with Gemini and NVIDIA model routing and fallback, SQLite and an MCP server so AI agents can query it; React front end; containerised with Docker on a home server.",
+        "Operate it in production and monitor it: telemetry on every answer, visitor feedback, and a knowledge-gap report of the questions it could not answer."
       ],
       "startDate": "2026-09"
     }
@@ -307,24 +308,54 @@
       ]
     },
     {
-      "name": "Applied AI",
+      "name": "Generative AI & RAG",
       "keywords": [
         "Large language models (LLMs)",
         "Generative AI",
-        "LangChain",
+        "RAG",
+        "vector databases and semantic retrieval",
+        "prompt engineering",
+        "function calling",
+        "LangChain"
+      ]
+    },
+    {
+      "name": "Agents & Orchestration",
+      "keywords": [
         "LangGraph",
         "Microsoft Agent Framework",
-        "agentic workflows",
         "multi-agent orchestration",
-        "Model Context Protocol (MCP)",
-        "prompt engineering",
-        "RAG",
-        "vector databases",
-        "tool-use/agents",
-        "function calling",
-        "safety guardrails",
+        "agentic workflows",
+        "tool use",
+        "Model Context Protocol (MCP)"
+      ]
+    },
+    {
+      "name": "Evaluation & Monitoring",
+      "keywords": [
+        "LLM tracing and evaluation (Langfuse, Arize Phoenix)",
+        "evaluation datasets",
+        "OpenTelemetry",
+        "answer feedback and knowledge-gap analysis"
+      ]
+    },
+    {
+      "name": "AI Security & Responsible AI",
+      "keywords": [
         "PII masking (Presidio)",
-        "LLM tracing and evaluation (Langfuse, Arize Phoenix)"
+        "prompt-injection and SSRF protection",
+        "safety guardrails",
+        "grounded answers with citations",
+        "local models for private data"
+      ]
+    },
+    {
+      "name": "AI-Assisted Development",
+      "keywords": [
+        "GitHub Copilot",
+        "AI coding agents",
+        "specification-driven development (OpenSpec)",
+        "reviewing and testing every AI-generated change"
       ]
     },
     {
