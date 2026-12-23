@@ -405,3 +405,15 @@ html[data-theme='dark'] .prompt-kit-submit-btn {
         max-width: 100%;
     }
 }
+
+/* A quieter placeholder: short, smaller and lighter than what you type. */
+.prompt-kit-textarea::placeholder {
+    font-size: 14px;
+    color: var(--faint);
+    opacity: 0.85;
+}
+@media (max-width: 640px) {
+    .prompt-kit-textarea::placeholder {
+        font-size: 15px;
+    }
+}

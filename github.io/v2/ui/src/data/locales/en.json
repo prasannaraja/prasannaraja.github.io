@@ -300,7 +300,7 @@
     "title": "Digital Twin",
     "status": "Career & Technical History",
     "welcome": "Hello! I am the **AI Digital Twin of Prasanna Prabhakaran**.\n\nHow can I help you today?",
-    "placeholder": "Ask about my experience in Frontend, .NET, Python, RAG, LLMs, Team leadership...",
+    "placeholder": "Ask about my experience…",
     "groundedSources": "Grounded Sources:",
     "fallback": "The digital twin service is currently unavailable or unreachable. Please explore my full project and experience history across this portfolio!",
     "newChat": "New chat",

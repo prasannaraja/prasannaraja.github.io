@@ -995,7 +995,7 @@ export const DigitalTwinChat: React.FC<DigitalTwinChatProps> = ({
                         ref={textareaRef}
                         placeholder={
                             t?.placeholder ||
-                            'Ask about my experience in Frontend, .NET, Python, RAG, LLMs, Team leadership...'
+                            'Ask about my experience…'
                         }
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
