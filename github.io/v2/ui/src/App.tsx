@@ -14,6 +14,7 @@ import { useTranslation } from './hooks/useTranslation';
 import { useAppDispatch } from './store/hooks';
 import { setLocale, getPathLocale } from './store/slices/localeSlice';
 import './styles/main.css';
+import './styles/twin-chat.css';
 import { startReveal } from './lib/reveal';
 
 export const App: React.FC = () => {
@@ -94,6 +95,7 @@ export const App: React.FC = () => {
             <Footer />
 
             {/* Floating Digital Twin Chatbot Trigger (Bottom-Right) */}
+            {!isChatOpen && (
             <button
                 className="twin-launcher"
                 onClick={() => setIsChatOpen(true)}
@@ -111,6 +113,7 @@ export const App: React.FC = () => {
                     🤖 {(t as any).twinChat?.launcher || 'Ask My Digital Twin'}
                 </span>
             </button>
+            )}
 
             {/* Digital Twin Chat Modal */}
             <DigitalTwinChat

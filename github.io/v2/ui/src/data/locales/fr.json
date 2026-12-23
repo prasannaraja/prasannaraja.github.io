@@ -302,6 +302,9 @@
     "welcome": "Bonjour ! Je suis le **jumeau numérique IA de Prasanna Prabhakaran**.\n\nComment puis-je vous aider aujourd'hui ?",
     "placeholder": "Posez une question sur l'architecture, RAG, GEMS Education, .NET, le leadership...",
     "groundedSources": "Sources vérifiées :",
-    "fallback": "Le service du jumeau numérique est actuellement indisponible ou inaccessible. N'hésitez pas à explorer l'historique de mes projets et expériences sur ce portfolio !"
+    "fallback": "Le service du jumeau numérique est actuellement indisponible ou inaccessible. N'hésitez pas à explorer l'historique de mes projets et expériences sur ce portfolio !",
+    "newChat": "Nouvelle discussion",
+    "close": "Fermer la discussion",
+    "suggestionsTitle": "Essayez par exemple"
   }
 }

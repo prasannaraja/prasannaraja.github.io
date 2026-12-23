@@ -1,0 +1,389 @@
+/*
+ * Digital Twin chat, redesigned (loaded after main.css, so these rules win).
+ * Same palette and fonts as the portfolio: --panel, --ink, --accent, --chip, --line, --sans, --serif, --mono.
+ * Laptop: a panel docked bottom-right over a light backdrop. Phone: a full-screen sheet that stays above
+ * the keyboard (--twin-vvh / --twin-vvtop come from useChatViewport).
+ */
+
+/* ---------- Shell ---------- */
+.twin-modal-overlay {
+    background: rgba(20, 20, 20, 0.28);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 24px;
+    animation: twin-fade 0.18s ease-out;
+}
+html.dark .twin-modal-overlay,
+html[data-theme='dark'] .twin-modal-overlay {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.twin-chat-window {
+    width: 480px;
+    max-width: calc(100vw - 48px);
+    min-width: 0;
+    height: min(740px, calc(100dvh - 48px));
+    max-height: none;
+    min-height: 0;
+    border-radius: 20px;
+    resize: none;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.06);
+    animation: twin-rise 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: var(--sans);
+}
+
+@keyframes twin-fade {
+    from { opacity: 0; }
+}
+@keyframes twin-rise {
+    from { opacity: 0; transform: translateY(16px) scale(0.98); }
+}
+
+/* ---------- Header ---------- */
+.twin-chat-header {
+    padding: 12px 12px 12px 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--line);
+    gap: 12px;
+}
+.twin-avatar-info {
+    gap: 10px;
+    min-width: 0;
+}
+.twin-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+.twin-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--ink);
+}
+.twin-status {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.twin-header-actions {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+.twin-header-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0;
+    font-size: 0;
+}
+.twin-header-btn svg {
+    width: 18px;
+    height: 18px;
+}
+.twin-header-btn:hover:not(:disabled) {
+    background: var(--chip);
+    color: var(--ink);
+    border-color: var(--line);
+}
+.twin-header-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+.twin-header-btn:focus-visible,
+.prompt-kit-suggestion-chip:focus-visible,
+.prompt-kit-action-btn:focus-visible,
+.prompt-kit-submit-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Conversation ---------- */
+.twin-chat-body {
+    padding: 20px 18px 8px;
+    gap: 4px;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+.twin-chat-body.is-fresh {
+    justify-content: center;
+}
+
+/* A new conversation: who you're talking to, then starter questions. */
+.twin-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 8px 4px 12px;
+}
+.twin-intro-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+.twin-intro-text {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.35;
+    color: var(--ink);
+    max-width: 340px;
+}
+.twin-intro-text p {
+    margin: 0 0 4px;
+}
+.twin-intro-text strong {
+    font-weight: 600;
+}
+.twin-intro .twin-suggestions-wrapper {
+    width: 100%;
+    margin: 12px 0 0;
+}
+.twin-suggestions-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 10px;
+}
+.twin-intro .prompt-kit-suggestions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.prompt-kit-suggestion-chip {
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.3;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--ink);
+}
+.prompt-kit-suggestion-chip svg {
+    flex-shrink: 0;
+    color: var(--accent);
+}
+.prompt-kit-suggestion-chip:hover {
+    transform: none;
+    background: var(--accent-soft);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    color: var(--ink);
+}
+
+/* Messages: the twin's answer reads like text on the page; your question sits in a compact bubble. */
+.prompt-kit-message {
+    gap: 10px;
+    margin-bottom: 18px;
+}
+.prompt-kit-message-avatar {
+    width: 28px;
+    height: 28px;
+    box-shadow: none;
+}
+.prompt-kit-message-content {
+    max-width: calc(100% - 38px);
+}
+.prompt-kit-message-bubble {
+    font-size: 14.5px;
+    line-height: 1.6;
+    box-shadow: none;
+}
+.prompt-kit-message.twin .prompt-kit-message-bubble {
+    background: transparent;
+    border: none;
+    padding: 3px 0 0;
+    width: 100%;
+}
+.prompt-kit-message.user .prompt-kit-message-content {
+    max-width: 85%;
+}
+.prompt-kit-message.user .prompt-kit-message-bubble {
+    background: var(--accent-soft);
+    color: var(--ink);
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 18px;
+    border-top-right-radius: 18px;
+    border-bottom-right-radius: 6px;
+    padding: 10px 14px;
+}
+.prompt-kit-message.user .prompt-kit-message-avatar {
+    display: none;
+}
+.prompt-kit-message.user .prompt-kit-message-content {
+    margin-left: auto;
+}
+.prompt-kit-message-meta {
+    margin-top: 4px;
+    padding: 0;
+}
+.prompt-kit-action-icon-btn {
+    border-color: transparent;
+}
+.prompt-kit-action-icon-btn:hover {
+    border-color: var(--line);
+}
+.twin-msg-wrapper.twin .twin-msg-bubble.loading {
+    background: transparent;
+    border: none;
+    padding: 6px 0 6px 38px;
+}
+
+/* ---------- Composer ---------- */
+.prompt-kit-input-container {
+    padding: 10px 14px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    background: var(--panel);
+    border-top: 1px solid var(--line);
+}
+.prompt-kit-input-pill {
+    background: var(--bg);
+    border-radius: 18px;
+    padding: 10px 10px 8px 14px;
+    gap: 4px;
+}
+.prompt-kit-input-pill:focus-within {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.prompt-kit-textarea {
+    font-size: 15px;
+    line-height: 1.45;
+    padding: 2px 0;
+    max-height: 140px;
+}
+.prompt-kit-textarea::placeholder {
+    font-size: inherit;
+}
+.prompt-kit-submit-btn {
+    width: 34px;
+    height: 34px;
+    background: var(--accent);
+    color: #ffffff;
+}
+html.dark .prompt-kit-submit-btn,
+html[data-theme='dark'] .prompt-kit-submit-btn {
+    color: #0f0f0f;
+}
+.prompt-kit-submit-btn:not(:disabled):hover {
+    transform: none;
+    filter: brightness(1.08);
+}
+
+/* ---------- Phone: full-screen sheet above the keyboard ---------- */
+@media (max-width: 640px) {
+    .twin-modal-overlay {
+        top: var(--twin-vvtop, 0px);
+        bottom: auto;
+        height: var(--twin-vvh, 100dvh) !important;
+        padding: 0;
+        background: var(--panel);
+        align-items: stretch;
+        justify-content: stretch;
+        animation: none;
+    }
+    .twin-chat-window {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        min-height: 0 !important;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        animation: twin-rise 0.2s ease-out;
+    }
+    .twin-chat-header {
+        padding: max(10px, env(safe-area-inset-top)) 8px 10px 14px;
+    }
+    .twin-chat-body {
+        padding: 16px 14px 6px;
+    }
+    .twin-chat-body.is-fresh {
+        justify-content: flex-end;
+    }
+    .twin-intro {
+        align-items: flex-start;
+        text-align: left;
+    }
+    .twin-intro-avatar {
+        width: 56px;
+        height: 56px;
+    }
+    .twin-intro-text {
+        font-size: 22px;
+        max-width: none;
+    }
+    /* Starter questions: one swipeable row that doesn't push the composer off the screen. */
+    .twin-intro .prompt-kit-suggestions {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin: 0 -14px;
+        padding: 0 14px 4px;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+    }
+    .twin-intro .prompt-kit-suggestions::-webkit-scrollbar {
+        display: none;
+    }
+    .prompt-kit-suggestion-chip {
+        flex: 0 0 auto;
+        max-width: 78%;
+        white-space: normal;
+        scroll-snap-align: start;
+    }
+    .prompt-kit-message-bubble {
+        font-size: 15px;
+    }
+    .prompt-kit-message.twin .prompt-kit-message-avatar {
+        display: none;
+    }
+    .prompt-kit-message.twin .prompt-kit-message-content {
+        max-width: 100%;
+    }
+    .twin-msg-wrapper.twin .twin-msg-bubble.loading {
+        padding-left: 0;
+    }
+    .prompt-kit-input-container {
+        padding: 8px 10px;
+        padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+    /* 16px or more: iPhones zoom the page in on smaller text fields. */
+    .prompt-kit-textarea {
+        font-size: 16px;
+    }
+    /* The search badge keeps its icon and dot; the word goes, to leave room for typing. */
+    .prompt-kit-action-pill.prompt-kit-tool-active span:not(.prompt-kit-status-dot) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .twin-modal-overlay,
+    .twin-chat-window {
+        animation: none;
+    }
+}

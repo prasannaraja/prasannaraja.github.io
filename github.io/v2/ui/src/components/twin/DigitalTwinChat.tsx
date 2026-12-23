@@ -26,7 +26,10 @@ import {
     Zap,
     RotateCw,
     Loader2,
+    SquarePen,
+    X,
 } from 'lucide-react';
+import { useChatViewport } from '../../hooks/useChatViewport';
 import { cn } from '../../lib/utils';
 import dpImage from '../../assets/dp-1.png';
 
@@ -444,24 +447,37 @@ export const DigitalTwinChat: React.FC<DigitalTwinChatProps> = ({
             ? (translations[currentLocale] as any).twinChat
             : (translations['en'] as any).twinChat;
 
-    const [messages, setMessages] = useState<ChatMessage[]>([
-        {
-            id: 'welcome',
-            sender: 'twin',
-            text:
-                t?.welcome ||
-                'Hello! I am the **AI Digital Twin of Prasanna Prabhakaran**.\n\nHow can I help you today?',
-            timestamp: new Date().toLocaleTimeString([], {
-                hour: '2-digit',
-                minute: '2-digit',
-            }),
-        },
-    ]);
+    const welcomeMessage = (): ChatMessage => ({
+        id: 'welcome',
+        sender: 'twin',
+        text:
+            t?.welcome ||
+            'Hello! I am the **AI Digital Twin of Prasanna Prabhakaran**.\n\nHow can I help you today?',
+        timestamp: new Date().toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+        }),
+    });
+    const [messages, setMessages] = useState<ChatMessage[]>(() => [welcomeMessage()]);
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [retryingId, setRetryingId] = useState<string | null>(null);
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const textareaRef = useRef<HTMLTextAreaElement>(null);
+    const overlayRef = useRef<HTMLDivElement>(null);
+    // Phones: keep the sheet above the keyboard and the page behind it still.
+    useChatViewport(overlayRef, isOpen);
+    const isFresh = messages.length === 1 && messages[0].id === 'welcome';
+
+    // Escape closes the chat.
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') onClose();
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [isOpen, onClose]);
 
     // Synchronize welcome message when locale changes
     useEffect(() => {
@@ -485,16 +501,8 @@ export const DigitalTwinChat: React.FC<DigitalTwinChatProps> = ({
     };
 
     useEffect(() => {
-        if (isOpen) {
-            scrollToBottom();
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
-        return () => {
-            document.body.style.overflow = '';
-        };
-    }, [messages, isOpen]);
+        if (isOpen && !isFresh) scrollToBottom();
+    }, [messages, isOpen, isFresh]);
 
     const handleFeedback = async (
         messageId: string,
@@ -701,8 +709,20 @@ export const DigitalTwinChat: React.FC<DigitalTwinChatProps> = ({
     if (!isOpen) return null;
 
     return (
-        <div className="twin-modal-overlay">
-            <div className="twin-chat-window">
+        <div
+            className="twin-modal-overlay"
+            ref={overlayRef}
+            onMouseDown={(e) => {
+                // A click on the backdrop (outside the panel) closes the chat.
+                if (e.target === e.currentTarget) onClose();
+            }}
+        >
+            <div
+                className="twin-chat-window"
+                role="dialog"
+                aria-modal="true"
+                aria-label={t?.title || 'Digital Twin'}
+            >
                 {/* Header */}
                 <div className="twin-chat-header">
                     <div className="twin-avatar-info">
@@ -724,33 +744,55 @@ export const DigitalTwinChat: React.FC<DigitalTwinChatProps> = ({
                         </div>
                     </div>
                     <div className="twin-header-actions">
+                        {!isFresh && (
+                            <button
+                                type="button"
+                                className="twin-header-btn"
+                                onClick={() => {
+                                    setMessages([welcomeMessage()]);
+                                    setInput('');
+                                }}
+                                aria-label={t?.newChat || 'New chat'}
+                                title={t?.newChat || 'New chat'}
+                                disabled={isLoading}
+                            >
+                                <SquarePen />
+                            </button>
+                        )}
                         <button
                             type="button"
                             className="twin-header-btn twin-close-btn"
                             onClick={onClose}
-                            aria-label="Close Chat"
+                            aria-label={t?.close || 'Close chat'}
+                            title={t?.close || 'Close chat'}
                         >
-                            ✕
+                            <X />
                         </button>
                     </div>
                 </div>
 
                 {/* Messages Body */}
-                <div className="twin-chat-body">
-                    {/* Prompt Suggestions at top if early conversation */}
-                    {messages.length <= 2 && (
-                        <div className="twin-suggestions-wrapper">
-                            <div className="twin-suggestions-title">
-                                Suggested questions:
+                <div className={cn('twin-chat-body', isFresh && 'is-fresh')}>
+                    {/* A new conversation: a short introduction and starter questions instead of a bubble. */}
+                    {isFresh && (
+                        <div className="twin-intro">
+                            <img src={dpImage} alt="" className="twin-intro-avatar" />
+                            <div className="twin-intro-text">
+                                {renderFormattedMarkdown(messages[0].text || '')}
                             </div>
-                            <PromptSuggestions
-                                suggestions={SUGGESTION_ITEMS}
-                                onSelect={(prompt) => handleSend(prompt)}
-                            />
+                            <div className="twin-suggestions-wrapper">
+                                <div className="twin-suggestions-title">
+                                    {t?.suggestionsTitle || 'Try asking'}
+                                </div>
+                                <PromptSuggestions
+                                    suggestions={SUGGESTION_ITEMS}
+                                    onSelect={(prompt) => handleSend(prompt)}
+                                />
+                            </div>
                         </div>
                     )}
 
-                    {messages.map((m) => (
+                    {messages.filter((m) => !(isFresh && m.id === 'welcome')).map((m) => (
                         <Message
                             key={m.id}
                             sender={m.sender}
@@ -759,7 +801,7 @@ export const DigitalTwinChat: React.FC<DigitalTwinChatProps> = ({
                                 m.sender === 'twin' ? dpImage : undefined
                             }
                             actions={
-                                m.sender === 'twin' ? (
+                                m.sender === 'twin' && m.id !== 'welcome' ? (
                                     <MessageActions
                                         text={m.text}
                                         feedback={m.feedback}
